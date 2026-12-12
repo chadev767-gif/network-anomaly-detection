@@ -1,0 +1,21 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  repo-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify repo structure
+        run: |
+          test -d backend
+          test -d sensor
+          test -d ml
+          test -d frontend
+          test -d infra
+          test -d docs
